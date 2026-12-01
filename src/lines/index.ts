@@ -40,6 +40,7 @@ export * from './sctp-port-line';
 export * from './session-information-line';
 export * from './session-name-line';
 export * from './setup-line';
+export * from './sframe-line';
 export * from './simulcast-line';
 export * from './ssrc-line';
 export * from './ssrc-group-line';

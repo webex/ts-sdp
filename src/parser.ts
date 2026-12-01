@@ -40,6 +40,7 @@ import { SctpPortLine } from './lines/sctp-port-line';
 import { SessionInformationLine } from './lines/session-information-line';
 import { SessionNameLine } from './lines/session-name-line';
 import { SetupLine } from './lines/setup-line';
+import { SFrameLine } from './lines/sframe-line';
 import { SimulcastLine } from './lines/simulcast-line';
 import { TimingLine } from './lines/timing-line';
 import { UnknownLine } from './lines/unknown-line';
@@ -144,6 +145,7 @@ class SdpGrammar extends Grammar {
     this.addParser('a', SctpPortLine.fromSdpLine);
     this.addParser('a', MaxMessageSizeLine.fromSdpLine);
     this.addParser('a', RtcpMuxLine.fromSdpLine);
+    this.addParser('a', SFrameLine.fromSdpLine);
     this.addParser('a', BundleGroupLine.fromSdpLine);
     this.addParser('a', ContentLine.fromSdpLine);
     this.addParser('a', RidLine.fromSdpLine);

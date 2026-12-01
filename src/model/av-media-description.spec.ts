@@ -1,4 +1,4 @@
-import { ExtMapLine, MediaLine } from '../lines';
+import { ExtMapLine, MediaLine, SFrameLine } from '../lines';
 import { AvMediaDescription } from './av-media-description';
 
 describe('avMediaDescription', () => {
@@ -46,6 +46,28 @@ describe('avMediaDescription', () => {
       expect(() => avMediaDescription.addExtension({ uri: 'some_ext_uri1', id: 1 })).toThrow(
         'Extension with ID 1 already exists'
       );
+    });
+  });
+  describe('sframe', () => {
+    it('should not use sframe by default', () => {
+      expect.hasAssertions();
+      expect(avMediaDescription.sframe).toBe(false);
+      expect(avMediaDescription.toLines().some((line) => line instanceof SFrameLine)).toBe(false);
+    });
+
+    it('should set sframe when an sframe line is added', () => {
+      expect.hasAssertions();
+      avMediaDescription.addLine(new SFrameLine());
+      expect(avMediaDescription.sframe).toBe(true);
+      expect(avMediaDescription.otherLines).toHaveLength(0);
+    });
+
+    it('should serialize one sframe line when sframe is set', () => {
+      expect.hasAssertions();
+      avMediaDescription.addLine(new SFrameLine());
+      avMediaDescription.addLine(new SFrameLine());
+      const sdpLines = avMediaDescription.toLines().map((line) => line.toSdpLine());
+      expect(sdpLines.filter((line) => line === 'a=sframe')).toHaveLength(1);
     });
   });
 });

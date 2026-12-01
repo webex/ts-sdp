@@ -30,6 +30,7 @@ import {
   RtpMapLine,
   Setup,
   SetupLine,
+  SFrameLine,
   SimulcastLine,
   SsrcGroupLine,
   SsrcLine,
@@ -55,6 +56,11 @@ export class AvMediaDescription extends MediaDescription {
   direction?: MediaDirection;
 
   rtcpMux = false;
+
+  /**
+   * Whether the media of this m-section is encrypted with SFrame.
+   */
+  sframe = false;
 
   ssrcs: Array<SsrcLine> = [];
 
@@ -104,6 +110,9 @@ export class AvMediaDescription extends MediaDescription {
     }
     if (this.rtcpMux) {
       lines.push(new RtcpMuxLine());
+    }
+    if (this.sframe) {
+      lines.push(new SFrameLine());
     }
     if (this.content) {
       lines.push(this.content);
@@ -155,6 +164,10 @@ export class AvMediaDescription extends MediaDescription {
     }
     if (line instanceof RtcpMuxLine) {
       this.rtcpMux = true;
+      return true;
+    }
+    if (line instanceof SFrameLine) {
+      this.sframe = true;
       return true;
     }
     if (line instanceof SimulcastLine) {
