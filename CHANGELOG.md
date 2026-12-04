@@ -1,3 +1,10 @@
+## [2.1.0](https://github.com/webex/ts-sdp/compare/v2.0.0...v2.1.0) (2026-12-04)
+
+
+### Features
+
+* add the sframe media attribute ([#30](https://github.com/webex/ts-sdp/issues/30)) ([e50f37b](https://github.com/webex/ts-sdp/commit/e50f37b1eee664cd267bb147dc10916b6334f498))
+
 ## [2.0.0](https://github.com/webex/ts-sdp/compare/v1.8.2...v2.0.0) (2026-03-12)
 
 
