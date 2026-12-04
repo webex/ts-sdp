@@ -157,6 +157,24 @@ describe('parsing', () => {
     );
   });
 
+  describe('sframe', () => {
+    it('should parse the sframe attribute of each media section', () => {
+      expect.hasAssertions();
+      const file = fs.readFileSync('./src/sdp-corpus/sframe.sdp', 'utf-8');
+      const result = parse(file);
+      expect(result.avMedia.map((av) => av.sframe)).toStrictEqual([true, true, false]);
+      expect(result.avMedia[0].otherLines).toHaveLength(0);
+    });
+
+    it('should round-trip correctly', () => {
+      expect.hasAssertions();
+      const file = fs.readFileSync('./src/sdp-corpus/sframe.sdp', 'utf-8');
+      const result = parse(file);
+      const str = result.toString();
+      compareSdps(str, file);
+    });
+  });
+
   describe('wildcard rtcp-fb', () => {
     it('should round-trip correctly', () => {
       expect.hasAssertions();
