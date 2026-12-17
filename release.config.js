@@ -15,7 +15,14 @@
  */
 
 module.exports ={
-  "branches": ["main"],
+  "branches": [
+    "main",
+    {
+      "name": "antsukan/ts-sdp-trusted-publishing-test",
+      "prerelease": "trusted-publishing",
+      "channel": "trusted-publishing-test"
+    }
+  ],
   "plugins": [
     ["@semantic-release/commit-analyzer", { "preset": "conventionalcommits" }],
     ["@semantic-release/release-notes-generator", { "preset": "conventionalcommits" }],
