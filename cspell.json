@@ -43,6 +43,7 @@
     "multistream",
     "munge",
     "ndarray",
+    "OIDC",
     "Onnx",
     "onnxruntime",
     "packetization",
