@@ -148,9 +148,7 @@ Path-scoped detail lives in [.github/instructions/code-review.instructions.md](.
 
 - Pull requests install with Yarn, then run `yarn test:lint` and `yarn test:coverage` in GitHub Actions.
 - Prettier, spelling, TypeScript validation, docs generation, and the aggregate `yarn test` command are not current pull-request gates.
-- Pushes to `main` install dependencies, run `yarn build`, and invoke semantic-release.
-- semantic-release analyzes Conventional Commits, publishes the public npm package, updates the changelog and package metadata, and commits configured release assets.
-- Do not run semantic-release or publish locally unless the user explicitly requests a coordinated release.
+- Pushes to `main` validate, build, and release through npm Trusted Publishing.
 
 Path-scoped detail lives in [.github/instructions/ci-cd.instructions.md](.github/instructions/ci-cd.instructions.md).
 

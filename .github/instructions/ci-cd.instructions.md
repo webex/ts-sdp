@@ -24,16 +24,17 @@ description: Use when reviewing checks, builds, documentation generation, packag
 
 ## Release
 
-- Pushes to `main` install with Yarn, run `yarn build`, and invoke semantic-release.
+- On `main`, `release.yaml` runs lint and tests, then uploads `dist/`. The publish job uses that build without rebuilding it.
+- The publish job runs on a GitHub-hosted runner in the `npm-publish` environment. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) uses the workflow's identity to publish without a stored npm token.
 - Conventional Commits on `main` determine whether semantic-release publishes and which version increment applies.
 - The release configuration publishes to the public npm registry and commits configured release assets.
-- The current release workflow builds but does not run tests or generate TypeDoc output. Document that gap accurately.
 - Treat changes to parser behavior, serialization, `src/index.ts`, exported signatures, entry points, declarations, or runtime dependencies as compatibility-sensitive.
 
 ## Failure triage and safety
 
 - Fix deterministic lint, test, type, documentation, or build failures. Do not rerun them hoping for a different result.
 - Retry only failures supported by evidence of transient runner, registry, or network problems.
+- If a release fails, check whether its Git tag and npm version exist before retrying. If the tag exists but the npm version does not, stop and coordinate recovery.
 - Treat a release failure on `main` as a coordinated delivery issue.
 - Never expose workflow tokens, npm credentials, or secret values.
 - Do not run semantic-release or npm publishing locally unless the user explicitly requests a coordinated release.
