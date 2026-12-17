@@ -33,7 +33,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/webex/ts-sdp"
+    "url": "git+https://github.com/webex/ts-sdp.git"
   },
   "publishConfig": {
     "registry": "https://registry.npmjs.org/",
