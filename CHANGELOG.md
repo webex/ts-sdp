@@ -1,3 +1,9 @@
+## [2.1.1-trusted-publishing.1](https://github.com/webex/ts-sdp/compare/v2.1.0...v2.1.1-trusted-publishing.1) (2026-12-18)
+
+### Bug Fixes
+
+* **ci:** exercise ts-sdp trusted publishing on a prerelease ([b3269c2](https://github.com/webex/ts-sdp/commit/b3269c286c0a7307239da06a1f937716a0bfd805))
+
 ## [2.1.0](https://github.com/webex/ts-sdp/compare/v2.0.0...v2.1.0) (2026-12-04)
 
 
