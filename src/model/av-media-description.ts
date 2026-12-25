@@ -152,7 +152,7 @@ export class AvMediaDescription extends MediaDescription {
     if (line instanceof ExtMapLine) {
       if (this.extMaps.has(line.id)) {
         throw new Error(
-          `Tried to extension with duplicate ID: an extension already exists with ID ${line.id}`
+          `Tried to add extension with duplicate ID: an extension already exists with ID ${line.id}`
         );
       }
       this.extMaps.set(line.id, line);
@@ -224,7 +224,7 @@ export class AvMediaDescription extends MediaDescription {
    * @param extInfo - Information related to the extension to be added.
    * @param extInfo.uri - The URI of the extension.
    * @param extInfo.direction - An optional direction for the extension.
-   * @param extInfo.attributes - Option attributes for the extension.
+   * @param extInfo.attributes - Optional attributes for the extension.
    * @param extInfo.id - An optional ID to use for the extension.  If no ID is passed, the first
    * free (not already present in the map) ID will be used, starting at 1.  If the ID is
    * invalid or already in use, an error is thrown.

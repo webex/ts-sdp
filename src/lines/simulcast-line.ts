@@ -175,7 +175,7 @@ export class SimulcastLine extends Line {
     }
     const tokens = line.match(SimulcastLine.regex) as RegExpMatchArray;
     // Both directions aren't mandatory, check if both directions have been
-    // set by checking if the regex groups for the second directory are both
+    // set by checking if the regex groups for the second direction are both
     // truthy. (Note that using tokens.length doesn't work here, because the
     // array contains other values after the possible match groups).
     const bidirectional = tokens[3] && tokens[4];

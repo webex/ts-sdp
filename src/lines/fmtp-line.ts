@@ -21,7 +21,7 @@ import { PayloadTypeRef } from './payload-type-ref';
 /**
  * Parse the fmtpParams because SDP has no such util function for that.
  *
- * @param fmtpParams -  like `key1=val1;key2=val2;key3=val3".
+ * @param fmtpParams -  like `key1=val1;key2=val2;key3=val3`.
  * @returns A JS key-value object.
  */
 export function parseFmtpParams(fmtpParams: string) {
